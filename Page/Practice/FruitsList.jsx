@@ -1,4 +1,3 @@
-import React from 'react'
 
 function FruitsList() {
     let fruits = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry']    

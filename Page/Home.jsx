@@ -1,5 +1,4 @@
 
-import React from 'react'
 import './Home.css'
 
 import shield from "../src/assets/icon/shield-.svg";

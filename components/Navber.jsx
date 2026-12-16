@@ -1,9 +1,11 @@
-import React from "react";
 import Aniket from '../src/assets/image/logo.jpg';
 import searchIcon from '../src/assets/icon/serach icon .svg';
 import cartIcon from '../src/assets/icon/cart-shopping-solid-full.svg';
+import { useNavigate } from 'react-router-dom';
 import '../components/Navber.css';
-function Navbar({ page, navigate, cartCount }) {
+function Navbar({ page, cartCount }) {
+  const navigate = useNavigate();
+
   return (
     <>
       {/* Top Shipping Bar */}
@@ -59,7 +61,7 @@ function Navbar({ page, navigate, cartCount }) {
                 <button className={`nav-link border-0 bg-transparent ${page === 'home' ? 'active' : ''}`} type="button" onClick={() => navigate('home')}>Home</button>
               </li>
               <li className="nav-item">
-                <button className={`nav-link border-0 bg-transparent ${page === 'products' ? 'active' : ''}`} type="button" onClick={() => navigate('products')}>Products</button>
+                <button className={`nav-link border-0 bg-transparent ${page === 'products' ? 'active' : ''}`} type="button" onClick={() => navigate('/products')}>Products</button>
               </li>
               <li className="nav-item"><button className="nav-link border-0 bg-transparent" type="button" onClick={() => navigate('products')}>Deals</button></li>
               <li className="nav-item"><button className="nav-link border-0 bg-transparent" type="button" onClick={() => navigate('home')}>About Us</button></li>

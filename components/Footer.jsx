@@ -1,4 +1,4 @@
-function Footer({ navigate }) {
+function Footer() {
   return (
     <footer className="footer">
       
