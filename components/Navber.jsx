@@ -3,6 +3,7 @@ import searchIcon from '../src/assets/icon/serach icon .svg';
 import cartIcon from '../src/assets/icon/cart-shopping-solid-full.svg';
 import { useNavigate } from 'react-router-dom';
 import '../components/Navber.css';
+import Profile from '../src/assets/icon/profile.svg';
 function Navbar({ page, cartCount }) {
   const navigate = useNavigate();
 
@@ -24,25 +25,6 @@ function Navbar({ page, cartCount }) {
             <img src={Aniket} alt="ShopKart" className="shopkart-logo" />
           </button>
 
-          <div className="dropdown category-dropdown">
-            <button
-              className="category-btn dropdown-toggle"
-              type="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              All Categories
-            </button>
-
-            <ul className="dropdown-menu">
-              <li><a className="dropdown-item" href="#">Electronics</a></li>
-              <li><a className="dropdown-item" href="#">Fashion</a></li>
-              <li><a className="dropdown-item" href="#">Home &amp; Kitchen</a></li>
-              <li><a className="dropdown-item" href="#">Beauty &amp; Personal Care</a></li>
-              <li><a className="dropdown-item" href="#">Sports &amp; Fitness</a></li>
-              <li><a className="dropdown-item" href="#">Books &amp; Stationery</a></li>
-            </ul>
-          </div>
 
           {/* Mobile Toggle */}
           <button
@@ -81,9 +63,26 @@ function Navbar({ page, cartCount }) {
               <button type="button" className="border-0 bg-transparent p-0" onClick={() => navigate('login')} aria-label="Wishlist">♡</button>
 
               <button type="button" className="cart-wrapper border-0 bg-transparent p-0" onClick={() => navigate('cart')} aria-label={`Cart with ${cartCount} items`}>
-                <img src={cartIcon} alt="Cart" className="nav-icon" />
+                {/* <img src={cartIcon} alt="Cart" className="nav-icon" /> */}
                 <span className="cart-count">{cartCount}</span>
               </button>
+
+              <div className="dropdown account-dropdown">
+                <button className="account-btn" type="button" data-bs-toggle="dropdown-menu"
+                  aria-expanded="false" aria-label="My Account">
+                  <img src={Profile} alt="My Account" className="profile-icon" />
+                </button>
+
+                <ul className="dropdown-menu account-menu">
+
+                  <li> <a className="dropdown-item" href="/login">Login</a> </li>
+                  <li>
+                   <a className="dropdown-item" href="/register">Register</a>
+                  </li>
+
+                </ul>
+
+              </div>
             </div>
           </div>
         </div>
